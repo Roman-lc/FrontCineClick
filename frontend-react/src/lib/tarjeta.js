@@ -59,8 +59,9 @@ export function validarNumeroTarjeta(digitos) {
 export function validarVencimiento(digitos, hoy = new Date()) {
   if (!digitos) return 'Ingresá el vencimiento.';
   const mes = Number(digitos.slice(0, 2));
-  if (digitos.length !== 4 || mes < 1 || mes > 12) return 'El vencimiento no es válido. Usá el formato MM/AA.';
+  if (!/^\d{4}$/.test(digitos) || mes < 1 || mes > 12) return 'El vencimiento no es válido. Usá el formato MM/AA.';
   const anio = 2000 + Number(digitos.slice(2));
+  if (anio > 2036) return 'El vencimiento no puede ser posterior a diciembre de 2036.';
   // La tarjeta sirve hasta el ultimo dia del mes que figura
   if (anio < hoy.getFullYear() || (anio === hoy.getFullYear() && mes < hoy.getMonth() + 1)) {
     return 'La tarjeta está vencida.';
