@@ -158,3 +158,16 @@ export function validarFechaEstreno(fecha, hoy = new Date()) {
   if (fecha > fechaMaximaEstreno(hoy)) return 'El estreno no puede superar los 5 meses desde hoy.';
   return '';
 }
+
+// Valida el inicio real, incluida la trasnoche del día siguiente.
+export function validarFechaFuncion(fecha, inicio, hoy = new Date()) {
+  if (!fecha) return 'Elegí la fecha';
+  const errorFecha = validarFechaEstreno(fecha, hoy);
+  if (errorFecha === 'Ingresá una fecha válida.') return errorFecha;
+  const maxima = fechaMaximaEstreno(hoy);
+  if (fecha > maxima || (inicio && inicio.split('T')[0] > maxima)) {
+    return 'La función no puede superar los 5 meses desde hoy.';
+  }
+  if (inicio && !Number.isFinite(new Date(inicio).getTime())) return 'Ingresá una fecha válida.';
+  return '';
+}
