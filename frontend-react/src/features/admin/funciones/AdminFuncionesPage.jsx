@@ -14,7 +14,7 @@ import { useListado } from '../../../components/admin/useListado';
 import styles from '../../../components/admin/admin.module.css';
 import { useToast } from '../../../components/ui/useToast';
 import { FORMATOS_FUNCION, IDIOMAS } from '../../../lib/catalogos';
-import { fechaFuncionCorta, horaCorta, hoyISO } from '../../../lib/fechas';
+import { fechaFuncionCorta, horaCorta, hoyISO, fechaMaximaEstreno, validarFechaFuncion } from '../../../lib/fechas';
 import { etiquetaFormato, etiquetaIdioma, formatearPrecio, nombreCine } from '../../../lib/formato';
 import { clave } from '../../../lib/normalizar';
 import { adminCines, adminFunciones, adminPeliculas, adminSalas } from '../../../services/admin';
@@ -110,7 +110,8 @@ export default function AdminFuncionesPage() {
     if (!v.peliculaId) errores.peliculaId = 'Elegí la película';
     if (!v.cineId) errores.cineId = 'Elegí el cine';
     if (!v.salaId) errores.salaId = 'Elegí la sala';
-    if (!v.fecha) errores.fechaHoraInicio = 'Elegí la fecha';
+    const errorFecha = validarFechaFuncion(v.fecha, v.fechaHoraInicio);
+    if (errorFecha) errores.fechaHoraInicio = errorFecha;
     else if (v.hora === '') errores.fechaHoraInicio = 'Elegí la hora';
     else if (v.minuto === '') errores.fechaHoraInicio = 'Elegí los minutos';
     else if (new Date(v.fechaHoraInicio) <= new Date()) errores.fechaHoraInicio = 'La función tiene que ser en el futuro';
@@ -421,6 +422,7 @@ export default function AdminFuncionesPage() {
                   type="date"
                   className={styles.control}
                   min={hoyISO()}
+                  max={fechaMaximaEstreno()}
                   value={valores.fecha}
                   aria-invalid={errores.fechaHoraInicio ? true : undefined}
                   onChange={(e) => cambiarHorario({ fecha: e.target.value })}
