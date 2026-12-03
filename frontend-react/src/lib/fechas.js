@@ -139,3 +139,35 @@ export function ahoraParaInput(fecha = new Date()) {
   const dos = (n) => String(n).padStart(2, '0');
   return `${fecha.getFullYear()}-${dos(fecha.getMonth() + 1)}-${dos(fecha.getDate())}T${dos(fecha.getHours())}:${dos(fecha.getMinutes())}`;
 }
+
+// Cinco meses calendario; ajusta el día si el mes de destino es más corto.
+export function fechaMaximaEstreno(hoy = new Date()) {
+  const limite = new Date(hoy.getFullYear(), hoy.getMonth() + 5, 1);
+  const ultimoDia = new Date(limite.getFullYear(), limite.getMonth() + 1, 0).getDate();
+  limite.setDate(Math.min(hoy.getDate(), ultimoDia));
+  const mes = String(limite.getMonth() + 1).padStart(2, '0');
+  const dia = String(limite.getDate()).padStart(2, '0');
+  return `${limite.getFullYear()}-${mes}-${dia}`;
+}
+
+export function validarFechaEstreno(fecha, hoy = new Date()) {
+  if (!fecha) return '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || !Number.isFinite(Date.parse(fecha)) || new Date(fecha).toISOString().slice(0, 10) !== fecha) {
+    return 'Ingresá una fecha válida.';
+  }
+  if (fecha > fechaMaximaEstreno(hoy)) return 'El estreno no puede superar los 5 meses desde hoy.';
+  return '';
+}
+
+// Valida el inicio real, incluida la trasnoche del día siguiente.
+export function validarFechaFuncion(fecha, inicio, hoy = new Date()) {
+  if (!fecha) return 'Elegí la fecha';
+  const errorFecha = validarFechaEstreno(fecha, hoy);
+  if (errorFecha === 'Ingresá una fecha válida.') return errorFecha;
+  const maxima = fechaMaximaEstreno(hoy);
+  if (fecha > maxima || (inicio && inicio.split('T')[0] > maxima)) {
+    return 'La función no puede superar los 5 meses desde hoy.';
+  }
+  if (inicio && !Number.isFinite(new Date(inicio).getTime())) return 'Ingresá una fecha válida.';
+  return '';
+}

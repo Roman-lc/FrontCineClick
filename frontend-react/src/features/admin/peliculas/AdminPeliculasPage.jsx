@@ -15,7 +15,7 @@ import styles from '../../../components/admin/admin.module.css';
 import Poster from '../../../components/ui/Poster';
 import { useToast } from '../../../components/ui/useToast';
 import { CLASIFICACIONES, FORMATOS_FUNCION, GENEROS, IDIOMAS } from '../../../lib/catalogos';
-import { fechaCorta } from '../../../lib/fechas';
+import { fechaCorta, fechaMaximaEstreno, validarFechaEstreno } from '../../../lib/fechas';
 import { etiquetaClasificacion, etiquetaFormato, etiquetaGenero, etiquetaIdioma, formatearDuracion } from '../../../lib/formato';
 import { clave, texto } from '../../../lib/normalizar';
 import { adminPeliculas } from '../../../services/admin';
@@ -75,6 +75,8 @@ function validar(v) {
   if (!v.idioma) errores.idioma = 'Elegí el idioma';
   if (!v.formatosDisponibles.length) errores.formatosDisponibles = 'Elegí al menos un formato';
   if (texto(v.urlPoster) && !FORMATO_URL.test(texto(v.urlPoster))) errores.urlPoster = 'Tiene que empezar con http://, https:// o /';
+  const errorEstreno = validarFechaEstreno(v.fechaEstreno);
+  if (errorEstreno) errores.fechaEstreno = errorEstreno;
   return errores;
 }
 
@@ -263,8 +265,8 @@ export default function AdminPeliculasPage() {
             <Campo id="campo-duracionMinutos" etiqueta="Duración (minutos)" ayuda="Entre 1 y 600." error={errores.duracionMinutos}>
               {(a11y) => <input type="text" inputMode="numeric" maxLength={3} autoComplete="off" {...a11y} {...props('duracionMinutos')} />}
             </Campo>
-            <Campo id="campo-fechaEstreno" etiqueta="Estreno" opcional error={errores.fechaEstreno}>
-              {(a11y) => <input type="date" {...a11y} {...props('fechaEstreno')} />}
+            <Campo id="campo-fechaEstreno" etiqueta="Estreno" opcional ayuda="Hasta 5 meses desde hoy." error={errores.fechaEstreno}>
+              {(a11y) => <input type="date" max={fechaMaximaEstreno()} {...a11y} {...props('fechaEstreno')} />}
             </Campo>
           </div>
 
