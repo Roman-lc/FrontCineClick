@@ -42,6 +42,10 @@ const SECCIONES = [
             email, el motivo, el mensaje y la compra si la indicás.
           </li>
           <li>
+            <strong>El email para recibir un comprobante de prueba:</strong> si lo escribís al terminar una compra de la demo, lo usamos
+            solo para ese envío y no lo guardamos en CineClick. El servicio que envía los mails conserva su propio registro de envíos.
+          </li>
+          <li>
             <strong>En tu navegador:</strong> en el almacenamiento local (localStorage) guardamos tu sesión (nombre, apellido, email,
             rol y un código que la identifica) hasta que cerrás sesión, y preferencias como haber cerrado el aviso de cookies; en el almacenamiento de la pestaña (sessionStorage), la compra en curso y el código
             promocional que elegiste, que se borran al cerrar la pestaña.
@@ -61,6 +65,9 @@ const SECCIONES = [
     contenido: (
       <ul>
         <li>Gestionar tu cuenta y tus compras, y mostrarte tus entradas.</li>
+        <li>
+          Enviarte por mail el comprobante de tus compras y los enlaces para recuperar la contraseña o confirmar un cambio de email.
+        </li>
         <li>Validar tus entradas en el ingreso a la sala.</li>
         <li>Atender tus solicitudes de arrepentimiento y tus consultas.</li>
         <li>Enviarte novedades de estrenos y promociones, solo si nos diste tu consentimiento expreso.</li>
@@ -83,7 +90,7 @@ const SECCIONES = [
     titulo: '5. Con quién los compartimos',
     contenido: (
       <p>
-        Solo con los proveedores que necesitamos para prestar el servicio (por ejemplo, el procesador de pagos), y únicamente con los
+        Solo con los proveedores que necesitamos para prestar el servicio (por ejemplo, el procesador de pagos o el servicio que envía los mails), y únicamente con los
         datos que cada uno necesita. No vendemos ni alquilamos tus datos.
       </p>
     ),

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getCines } from '../../services/cines';
 import { nombreCine } from '../../lib/formato';
+import { useMailsDemo } from '../../components/demo/useMailsDemo';
 import { limitarTelefono } from '../../lib/normalizar';
 import InputPassword from '../../components/ui/InputPassword';
 import RequisitosPassword from './RequisitosPassword';
@@ -56,6 +57,7 @@ export default function RegistroForm({ onRegistrar, onIrALogin }) {
   const [cines, setCines] = useState({ cargando: true, error: false, lista: [] });
   const [intentoCines, setIntentoCines] = useState(0);
   const [verPassword, setVerPassword] = useState(false);
+  const mailsActivos = useMailsDemo();
   const formRef = useRef(null);
 
   useEffect(() => {
@@ -152,7 +154,7 @@ export default function RegistroForm({ onRegistrar, onIrALogin }) {
         {(a11y) => <input {...a11y} {...props('apellido')} type="text" autoComplete="family-name" maxLength={50} />}
       </Campo>
 
-      <Campo id="reg-email" etiqueta="Correo electrónico" error={errorVisible('email')}>
+      <Campo id="reg-email" etiqueta="Correo electrónico" error={errorVisible('email')} ayuda={mailsActivos ? 'Si usás tu correo real, te mandamos el comprobante en PDF de cada compra.' : undefined}>
         {(a11y) => <input {...a11y} {...props('email')} type="email" autoComplete="email" inputMode="email" maxLength={100} placeholder="nombre@ejemplo.com" />}
       </Campo>
 

@@ -1,0 +1,99 @@
+/* Colores fijos a proposito, como en BotonDatosPrueba: es una herramienta de la demo, fuera de la paleta del sitio */
+.recuadro {
+    margin: 0 0 2rem;
+    padding: 1rem 1.25rem;
+    border: 2px dashed #000;
+    border-radius: var(--radius-sm);
+    outline: 3px solid #fff;
+    background: #fff;
+    color: #000;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.recuadro p {
+    margin: 0 0 0.85rem;
+}
+
+.recuadro .titulo {
+    margin: 0 0 0.25rem;
+    color: #000;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.recuadro label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+.fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.fila input {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #000;
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: #000;
+    font: inherit;
+    font-size: 1rem;
+}
+
+.fila input::placeholder {
+    color: #595959;
+}
+
+.fila button {
+    flex: 0 1 auto;
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid #000;
+    border-radius: var(--radius-sm);
+    background: #000;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.fila button:hover {
+    background: #fff;
+    color: #000;
+}
+
+.fila input:focus-visible,
+.fila button:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+}
+
+.fila button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.recuadro .mensaje {
+    margin: 0.6rem 0 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.mensaje:empty {
+    display: none;
+}
+
+@media (max-width: 560px) {
+    .fila button {
+        flex: 1 1 100%;
+    }
+}
