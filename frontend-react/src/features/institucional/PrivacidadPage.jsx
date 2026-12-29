@@ -81,7 +81,7 @@ const SECCIONES = [
     titulo: '5. Con quién los compartimos',
     contenido: (
       <p>
-        Solo con los proveedores que necesitamos para prestar el servicio (por ejemplo, el procesador de pagos), y únicamente con los
+        Solo con los proveedores que necesitamos para prestar el servicio (por ejemplo, el procesador de pagos o el servicio que envía los mails), y únicamente con los
         datos que cada uno necesita. No vendemos ni alquilamos tus datos.
       </p>
     ),

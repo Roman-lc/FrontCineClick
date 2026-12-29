@@ -147,7 +147,8 @@ export default function LoginPage({ modoInicial = 'login' }) {
             </div>
             <div className="form-group">
               <label htmlFor="reg-email">Email</label>
-              <input id="reg-email" type="email" autoComplete="email" className="form-input" value={regEmail} onChange={(e) => setRegEmail(e.target.value)} />
+              <input id="reg-email" type="email" aria-describedby={DEMO_ACTIVA ? 'reg-email-ayuda' : undefined} autoComplete="email" className="form-input" value={regEmail} onChange={(e) => setRegEmail(e.target.value)} />
+              {DEMO_ACTIVA && <p id="reg-email-ayuda" className="form-hint">Si usás tu correo real, te mandamos el comprobante en PDF de cada compra.</p>}
             </div>
             <div className="form-group">
               <label htmlFor="reg-password">Contraseña</label>
