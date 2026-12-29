@@ -7,7 +7,7 @@
 
 # CineClick · Frontend
 
-Frontend en React (Vite + React Router, JavaScript) del TPO CineClick. Consume la API Spring Boot del repositorio [`CineClick`](https://github.com/LucasGagliani/CineClick) (backend). Todos los datos salen de la API: no hay mocks ni datos de respaldo.
+Frontend en React (Vite + React Router, JavaScript) del TPO CineClick. Consume la API Spring Boot del repositorio [`BackCineClick`](https://github.com/Roman-lc/BackCineClick) (backend). Todos los datos salen de la API: no hay mocks ni datos de respaldo.
 
 ## Requisitos
 
@@ -33,7 +33,7 @@ Se leen de `.env` (copia de `.env.example`, que tiene los valores para desarroll
 | Variable | Valor por defecto | Qué hace |
 |---|---|---|
 | `VITE_API_URL` | `http://localhost:8080` | URL del backend. **Obligatoria**: si falta, la app escribe un error claro en la consola al iniciar y las pantallas muestran el estado de error (no hay datos de respaldo). Con `/` usa rutas relativas que el proxy de Vite manda a `localhost:8080` (sirve para abrir el sitio desde otro dispositivo, ver abajo). |
-| `VITE_DEMO_MODE` | `true` | Muestra el listado "Cuentas de prueba" debajo del formulario de login y la pantalla "Cargando datos de ejemplo" mientras el backend arranca. Con `false` no aparecen. |
+| `VITE_DEMO_MODE` | `true` | Muestra la franja "Página demo", los accesos rápidos de la portada y el aviso de que no se usan cookies. Muestra el listado "Cuentas de prueba" debajo del formulario de login y la pantalla "Cargando datos de ejemplo" mientras el backend arranca. Con `false` no aparecen. |
 
 ### Pantalla de carga de la demo
 

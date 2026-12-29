@@ -42,3 +42,8 @@ export const CUENTAS_DEMO = [
     destino: '/mis-compras',
   },
 ];
+
+export const REPOSITORIOS = [
+  { texto: 'Código front', url: 'https://github.com/Roman-lc/FrontCineClick' },
+  { texto: 'Código back', url: 'https://github.com/Roman-lc/BackCineClick' },
+];

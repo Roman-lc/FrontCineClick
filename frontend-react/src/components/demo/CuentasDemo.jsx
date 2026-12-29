@@ -1,9 +1,6 @@
 import { useId, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../app/useAuth';
 import { CUENTAS_DEMO } from '../../lib/cuentasDemo';
-import { iniciarSesion } from '../../services/auth';
-import { useToast } from '../ui/useToast';
+import { useIngresoDemo } from './useIngresoDemo';
 import styles from './CuentasDemo.module.css';
 
 const CLAVE_PLEGADO = 'cineclick_demo_plegado';
@@ -16,12 +13,9 @@ const leerPlegado = () => {
 };
 
 export default function CuentasDemo({ plegable = false, destino }) {
-  const { login } = useAuth();
-  const { mostrarAviso } = useToast();
-  const navigate = useNavigate();
+  const { ingresando, ingresar } = useIngresoDemo();
   const id = useId();
   const [plegado, setPlegado] = useState(() => plegable && leerPlegado());
-  const [ingresando, setIngresando] = useState('');
 
   const alternar = () => {
     setPlegado((p) => {
@@ -30,19 +24,6 @@ export default function CuentasDemo({ plegable = false, destino }) {
       } catch {}
       return !p;
     });
-  };
-
-  const ingresar = async (cuenta) => {
-    setIngresando(cuenta.email);
-    try {
-      login(await iniciarSesion(cuenta.email, cuenta.password));
-      mostrarAviso(`Ingresaste como ${cuenta.nombre} (${cuenta.rol.toLowerCase()})`, 'exito');
-      navigate(cuenta.rol === 'Administrador' ? cuenta.destino : destino || cuenta.destino);
-    } catch (err) {
-      mostrarAviso(err.status === 401 ? 'Esa cuenta no existe en la base: reiniciá la demo (ver README).' : 'No se pudo ingresar. ¿Está corriendo el backend?', 'error');
-    } finally {
-      setIngresando('');
-    }
   };
 
   const lista = (
@@ -57,7 +38,7 @@ export default function CuentasDemo({ plegable = false, destino }) {
             <dt>Contraseña</dt>
             <dd>{c.password}</dd>
           </dl>
-          <button type="button" className="btn btn-sm" onClick={() => ingresar(c)} disabled={Boolean(ingresando)}>
+          <button type="button" className="btn btn-sm" onClick={() => ingresar(c, destino)} disabled={Boolean(ingresando)}>
             {ingresando === c.email ? 'Ingresando…' : 'Ingresar con esta cuenta'}
           </button>
         </li>
