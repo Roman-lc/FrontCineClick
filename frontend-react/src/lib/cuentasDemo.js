@@ -42,3 +42,19 @@ export const CUENTAS_DEMO = [
     destino: '/mis-compras',
   },
 ];
+
+export const REPOSITORIOS = [
+  { texto: 'Código front', url: 'https://github.com/Roman-lc/FrontCineClick' },
+  { texto: 'Código back', url: 'https://github.com/Roman-lc/BackCineClick' },
+];
+
+// Tarjeta de prueba que siempre se aprueba. Vence en dos anios para que los datos no caduquen con el tiempo.
+export const datosPagoDemo = (hoy = new Date()) => ({
+  numero: '4111111111111111',
+  vencimiento: `12${String(hoy.getFullYear() + 2).slice(-2)}`,
+  codigo: '123',
+  titular: 'Titular de Prueba',
+  dni: '12345678',
+  terminos: true,
+  menores: true,
+});

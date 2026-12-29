@@ -7,7 +7,7 @@
 
 # CineClick · Frontend
 
-Frontend en React (Vite + React Router, JavaScript) del TPO CineClick. Consume la API Spring Boot del repositorio [`CineClick`](https://github.com/LucasGagliani/CineClick) (backend). Todos los datos salen de la API: no hay mocks ni datos de respaldo.
+Frontend en React (Vite + React Router, JavaScript) del TPO CineClick. Consume la API Spring Boot del repositorio [`BackCineClick`](https://github.com/Roman-lc/BackCineClick) (backend). Todos los datos salen de la API: no hay mocks ni datos de respaldo.
 
 ## Requisitos
 
@@ -33,9 +33,13 @@ Se leen de `.env` (copia de `.env.example`, que tiene los valores para desarroll
 | Variable | Valor por defecto | Qué hace |
 |---|---|---|
 | `VITE_API_URL` | `http://localhost:8080` | URL del backend. **Obligatoria**: si falta, la app escribe un error claro en la consola al iniciar y las pantallas muestran el estado de error (no hay datos de respaldo). Con `/` usa rutas relativas que el proxy de Vite manda a `localhost:8080` (sirve para abrir el sitio desde otro dispositivo, ver abajo). |
-| `VITE_DEMO_MODE` | `true` | Muestra el listado "Cuentas de prueba" debajo del formulario de login. Con `false` no aparece. |
+| `VITE_DEMO_MODE` | `true` | Muestra la franja "Página demo", los accesos rápidos de la portada, el botón que completa el pago con datos de prueba y el aviso de que no se usan cookies. Muestra el listado "Cuentas de prueba" debajo del formulario de login y la pantalla "Cargando datos de ejemplo" mientras el backend arranca. Con `false` no aparecen. |
 
-Si la API no responde, cada pantalla muestra su estado de error con **Reintentar**.
+### Pantalla de carga de la demo
+
+El hosting gratuito apaga el backend cuando nadie lo usa y, al volver, crea los datos de cero. Mientras tanto, `CargaDemo` consulta `GET /api/demo/estado` y muestra "Cargando datos de ejemplo"; con el backend despierto no se ve. Si los datos se crearon de nuevo desde la última visita, cierra la sesión guardada, porque esa cuenta puede no existir más. Tras 5 minutos sin respuesta ofrece **Reintentar**.
+
+Una vez dentro, si la API no responde, cada pantalla muestra su estado de error con **Reintentar**.
 
 ## Cuentas de prueba
 

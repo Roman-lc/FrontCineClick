@@ -1,0 +1,8 @@
+.barra {
+    padding: 0.45rem 16px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    text-align: center;
+}

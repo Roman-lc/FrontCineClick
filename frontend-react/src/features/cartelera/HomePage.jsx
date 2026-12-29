@@ -4,11 +4,13 @@ import { getCines } from '../../services/cines';
 import { getFunciones } from '../../services/funciones';
 import { getDestacadas, getPeliculas, getProximosEstrenos } from '../../services/peliculas';
 import PeliculaCard from '../../components/ui/PeliculaCard';
+import AccesosDemo from '../../components/demo/AccesosDemo';
 import EstadoError from '../../components/ui/EstadoError';
 import EstadoVacio from '../../components/ui/EstadoVacio';
 import { EsqueletoGrillaPeliculas, EsqueletoSlider } from '../../components/ui/Esqueletos';
 import IconoEstrella from '../../components/ui/IconoEstrella';
 import Selector from '../../components/ui/Selector';
+import { DEMO_ACTIVA } from '../../lib/cuentasDemo';
 import { diaRelativo, hoyISO } from '../../lib/fechas';
 import { escribirFiltros, leerFiltros } from '../../lib/filtrosUrl';
 import { nombreCine } from '../../lib/formato';
@@ -91,6 +93,8 @@ export default function HomePage() {
   return (
     <section className="section">
       <title>Cartelera | CineClick</title>
+
+      {DEMO_ACTIVA && <AccesosDemo />}
 
       {estrenos.cargando ? <EsqueletoSlider /> : <SliderDestacados destacadas={estrenos.destacadas} />}
 
