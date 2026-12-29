@@ -9,6 +9,10 @@
 
 Sitio de venta de entradas de cine: cartelera, elección de butacas, pago simulado, entradas con QR y un panel de administración. Es el trabajo práctico grupal (TPO) de la materia Aplicaciones Interactivas, adaptado como demo pública.
 
+### [Abrir la demo](https://cineclick-demo.vercel.app)
+
+Si el servidor está apagado, tarda unos segundos en arrancar y aparece una pantalla de carga.
+
 **Frontend:** React 19, React Router y Vite · **Backend:** Java 21, Spring Boot 3.3, JPA y H2, en [BackCineClick](https://github.com/Roman-lc/BackCineClick)
 
 ![Portada de CineClick con el aviso de demo y los accesos rápidos](docs/capturas/portada.jpg)
@@ -37,6 +41,15 @@ Un recorrido de tres minutos:
 | Dos personas no pueden comprar la misma butaca: lo impide una restricción en la base | [Reglas de negocio del back](https://github.com/Roman-lc/BackCineClick#reglas-de-negocio-principales) |
 | Sesiones con token, contraseñas con BCrypt y límite de intentos | [Control de acceso del back](https://github.com/Roman-lc/BackCineClick#control-de-acceso-y-contraseñas) |
 | Tests de integración de la API | [Tests del back](https://github.com/Roman-lc/BackCineClick#tests) |
+
+## Equipo
+
+Trabajo grupal de:
+
+- Roman: [@Roman-lc](https://github.com/Roman-lc)
+- Gianluca: [@malfattigianluca](https://github.com/malfattigianluca)
+- Lucas: [@LucasGagliani](https://github.com/LucasGagliani)
+- Rodrigo: [@RodriNaco](https://github.com/RodriNaco)
 
 ## Contenido del repositorio
 
