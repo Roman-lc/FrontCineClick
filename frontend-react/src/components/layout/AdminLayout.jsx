@@ -3,7 +3,9 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { useAuth } from '../../app/useAuth';
 import { EsqueletoFilas } from '../ui/Esqueletos';
 import Logo from '../ui/Logo';
+import BarraDemo from '../demo/BarraDemo';
 import BarraAdmin from './BarraAdmin';
+import { DEMO_ACTIVA } from '../../lib/cuentasDemo';
 import { useColorDeTema } from '../../lib/useColorDeTema';
 import styles from './AdminLayout.module.css';
 
@@ -70,6 +72,7 @@ export default function AdminLayout() {
       <a href="#contenido-admin" className="skip-link">
         Saltar al contenido
       </a>
+      {DEMO_ACTIVA && <BarraDemo />}
       <BarraAdmin />
       <header className={styles.cabecera}>
         <Link to="/admin" className={styles.logo}>
