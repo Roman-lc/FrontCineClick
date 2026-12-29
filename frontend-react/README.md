@@ -49,7 +49,7 @@ Las crea el seed del backend (perfil `demo`). Con `VITE_DEMO_MODE=true` están d
 | Cliente nuevo | `sofia@cineclick.com` | `sofia123` | Sin compras: puede usar `BIENVENIDA` (primera entrada gratis) |
 | Cliente ocasional | `diego@cineclick.com` | `diego123` | Tres compras: una vista, una próxima y una vencida |
 
-Las cuentas de administrador no pueden comprar entradas.
+Las cuentas de administrador no pueden comprar entradas. En las cuentas de prueba no se puede cambiar el email ni la contraseña, ni eliminarlas: para probarlo, crear una cuenta propia.
 
 ## Rutas
 
@@ -60,6 +60,9 @@ Las cuentas de administrador no pueden comprar entradas.
 | `/cines`, `/cines/:slug` | Cines con foto, contacto y mapa; cartelera de cada cine |
 | `/promociones` | Promociones vigentes con sus condiciones; con sesión, las que el cliente no puede usar aparecen atenuadas con el motivo |
 | `/mis-compras` | Compras del cliente: próximas y anteriores |
+| `/cuenta` | Mi cuenta: datos personales, email, contraseña, novedades, descargar los datos y eliminar la cuenta |
+| `/cuenta/confirmar-email` | Confirma el cambio de email con el enlace del correo (pide login si no hay sesión) |
+| `/login`, `/registro`, `/login/recuperar`, `/restablecer` | Ingreso, alta y recuperación de contraseña |
 | `/compra/...` | Flujo de compra (abajo) |
 | `/arrepentimiento` | Botón de arrepentimiento (público, sin login) |
 | `/soporte` | Formulario de ayuda; el botón flotante "Ayuda" lleva acá |
@@ -166,6 +169,6 @@ npm run format    # prettier
 
 ## Limitaciones conocidas
 
-- **Autenticación sin tokens.** La sesión vive en `localStorage` y cada pedido manda el id del usuario en el encabezado `X-Usuario-Id`. El backend verifica que ese usuario sea administrador en los endpoints del panel, pero el encabezado se puede falsificar: es un control básico, no seguridad real.
-- **Sin envío de mails.** Los números de solicitud (arrepentimiento y soporte) y las entradas se muestran en pantalla.
+- **Token en `localStorage`.** El login devuelve un token de sesión que viaja en `Authorization: Bearer` y que el backend valida en cada pedido. Guardarlo en `localStorage` es simple, pero lo podría leer un script inyectado en la página; una cookie `HttpOnly` evita ese riesgo.
+- **Mails solo para la cuenta y el comprobante.** Los números de solicitud (arrepentimiento y soporte) y las entradas se muestran en pantalla.
 - **Pagos simulados.** No hay pasarela: el resultado depende de los últimos 4 dígitos.
