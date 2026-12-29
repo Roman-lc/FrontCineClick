@@ -15,7 +15,7 @@ const leerPlegado = () => {
   }
 };
 
-export default function CuentasDemo({ plegable = false }) {
+export default function CuentasDemo({ plegable = false, destino }) {
   const { login } = useAuth();
   const { mostrarAviso } = useToast();
   const navigate = useNavigate();
@@ -37,7 +37,7 @@ export default function CuentasDemo({ plegable = false }) {
     try {
       login(await iniciarSesion(cuenta.email, cuenta.password));
       mostrarAviso(`Ingresaste como ${cuenta.nombre} (${cuenta.rol.toLowerCase()})`, 'exito');
-      navigate(cuenta.destino);
+      navigate(cuenta.rol === 'Administrador' ? cuenta.destino : destino || cuenta.destino);
     } catch (err) {
       mostrarAviso(err.status === 401 ? 'Esa cuenta no existe en la base: reiniciá la demo (ver README).' : 'No se pudo ingresar. ¿Está corriendo el backend?', 'error');
     } finally {

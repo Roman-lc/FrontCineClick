@@ -1,7 +1,8 @@
-import { lazy, Suspense } from 'react';
-import { Routes, Route, Navigate, Link } from 'react-router-dom';
+import { lazy, Suspense, useState } from 'react';
+import { Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
 import { useAuth } from './useAuth';
+import { rutaLogin } from '../lib/volver';
 import HomePage from '../features/cartelera/HomePage';
 import LoginPage from '../features/auth/LoginPage';
 import RecuperarPage from '../features/auth/RecuperarPage';
@@ -45,8 +46,17 @@ function RequireAdmin({ children }) {
   return children;
 }
 
+// Quien llega sin sesion va al login y despues vuelve a esta pantalla. Quien cierra sesion (o elimina la cuenta)
+// estando en ella va al inicio: no tiene sentido pedirle que ingrese de nuevo.
+function useDestinoSinSesion(user) {
+  const { pathname, search, hash } = useLocation();
+  const [entroConSesion] = useState(Boolean(user));
+  return entroConSesion ? '/' : rutaLogin(pathname + search + hash);
+}
+
 function RequireCliente({ children }) {
   const { user, isAdmin } = useAuth();
+  const destino = useDestinoSinSesion(user);
   if (isAdmin) {
     return (
       <section className="section">
@@ -58,13 +68,14 @@ function RequireCliente({ children }) {
       </section>
     );
   }
-  if (!user?.clienteId) return <Navigate to="/login" replace />;
+  if (!user?.clienteId) return <Navigate to={destino} replace />;
   return children;
 }
 
 function RequireSesion({ children }) {
   const { user } = useAuth();
-  if (!user?.usuarioId) return <Navigate to="/login" replace />;
+  const destino = useDestinoSinSesion(user);
+  if (!user?.usuarioId) return <Navigate to={destino} replace />;
   return children;
 }
 

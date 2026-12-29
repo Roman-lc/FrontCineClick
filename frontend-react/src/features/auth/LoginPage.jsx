@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../app/useAuth';
 import { iniciarSesion, registrarCliente } from '../../services/auth';
 import { useToast } from '../../components/ui/useToast';
+import { rutaVolverSegura } from '../../lib/volver';
 import CuentasDemo from '../../components/demo/CuentasDemo';
 import { DEMO_ACTIVA } from '../../lib/cuentasDemo';
 import LoginForm from './LoginForm';
@@ -21,13 +22,15 @@ export default function LoginPage({ modoInicial = 'login' }) {
   const { login } = useAuth();
   const { mostrarAviso } = useToast();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const volver = rutaVolverSegura(searchParams.get('volver'));
   const pestanasRef = useRef({});
 
   const entrar = async (correo, clave, mensaje) => {
     const data = await iniciarSesion(correo, clave);
     login(data);
     mostrarAviso(mensaje, 'exito');
-    navigate('/', { replace: true });
+    navigate(volver || '/', { replace: true });
   };
 
   const handleRegistro = async (datos) => {
@@ -89,7 +92,7 @@ export default function LoginPage({ modoInicial = 'login' }) {
 
       {DEMO_ACTIVA && (
         <div className="acceso-demo">
-          <CuentasDemo />
+          <CuentasDemo destino={volver || undefined} />
         </div>
       )}
     </section>

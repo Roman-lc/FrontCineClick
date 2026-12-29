@@ -107,9 +107,11 @@ export default function SeccionPrivacidad({ cuenta }) {
         {proximas.length > 0 && (
           <div className={styles.advertencia} role="note">
             <p data-icono="error">
-              Tenés entradas para {proximas.map((c) => describirFuncion(c.funcion)).join('; ')}. Si eliminás la cuenta, las vas a poder usar
+              <span>
+                Tenés entradas para {proximas.map((c) => describirFuncion(c.funcion)).join('; ')}. Si eliminás la cuenta, las vas a poder usar
               igual con sus códigos: anotalos antes desde <Link to="/mis-compras">Mis compras</Link>, porque después no vas a poder
               ingresar para verlos.
+              </span>
             </p>
           </div>
         )}

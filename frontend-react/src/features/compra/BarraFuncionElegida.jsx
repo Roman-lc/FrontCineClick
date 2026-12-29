@@ -4,6 +4,7 @@ import { useAuth } from '../../app/useAuth';
 import { useToast } from '../../components/ui/useToast';
 import { diaRelativo, horaCorta } from '../../lib/fechas';
 import { etiquetaFormato, etiquetaIdioma, nombreCine } from '../../lib/formato';
+import { rutaLogin } from '../../lib/volver';
 import { getFuncion } from '../../services/funciones';
 import { IconoCerrar } from './iconos';
 import PanelCombinables from './PanelCombinables';
@@ -18,12 +19,13 @@ export default function BarraFuncionElegida({ funcion, onQuitar, onCambiar }) {
   const panelAbierto = panelPara === funcion.id;
 
   const comprar = () => {
+    const destino = `/compra/${funcion.id}/entradas`;
     if (isAdmin) {
       mostrarAviso('Las cuentas de administrador no pueden comprar entradas', 'error');
     } else if (!user?.clienteId) {
-      navigate('/login');
+      navigate(rutaLogin(destino));
     } else {
-      navigate(`/compra/${funcion.id}/entradas`);
+      navigate(destino);
     }
   };
 

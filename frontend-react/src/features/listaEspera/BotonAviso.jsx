@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../app/useAuth';
 import { useToast } from '../../components/ui/useToast';
 import { anotarEnListaEspera, quitarDeListaEspera } from '../../services/listaEspera';
+import { rutaPelicula } from '../../lib/slug';
+import { rutaLogin } from '../../lib/volver';
 import styles from './BotonAviso.module.css';
 
 export default function BotonAviso({ pelicula, anotada, onCambio, className = '' }) {
@@ -15,7 +17,7 @@ export default function BotonAviso({ pelicula, anotada, onCambio, className = ''
 
   const alternar = async () => {
     if (!user?.clienteId) {
-      navigate('/login');
+      navigate(rutaLogin(rutaPelicula(pelicula.titulo)));
       return;
     }
     setEnviando(true);
