@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../app/useAuth';
 import { iniciarSesion } from '../../services/auth';
@@ -20,7 +21,9 @@ export function useIngresoDemo() {
   const ingresar = async (cuenta, destino) => {
     setIngresando(cuenta.email);
     try {
-      login(await iniciarSesion(cuenta.email, cuenta.password));
+      const sesion = await iniciarSesion(cuenta.email, cuenta.password);
+      // Al salir de una pantalla restringida (el panel), su redireccion tiene que correr antes que el navigate de abajo
+      flushSync(() => login(sesion));
       mostrarAviso(`Ingresaste como ${cuenta.nombre} (${cuenta.rol.toLowerCase()})`, 'exito');
       navigate(cuenta.rol === 'Administrador' ? cuenta.destino : destino || cuenta.destino);
     } catch (err) {

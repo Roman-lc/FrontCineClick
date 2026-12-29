@@ -9,7 +9,7 @@
 
 Sitio de venta de entradas de cine: cartelera, elección de butacas, pago simulado, entradas con QR y un panel de administración. Es el trabajo práctico grupal (TPO) de la materia Aplicaciones Interactivas, adaptado como demo pública.
 
-### [Abrir la demo](https://cineclick-demo.vercel.app)
+### [Abrir la demo](https://cineclick.rlc.com.ar)
 
 Si el servidor está apagado, tarda unos segundos en arrancar y aparece una pantalla de carga.
 
@@ -25,7 +25,7 @@ Un recorrido de tres minutos:
 
 1. **Comprá una entrada.** Entrá como cliente, elegí un horario y dos butacas, y en el pago tocá **Completar con datos de prueba**. Al final están las entradas con su QR.
 2. **Probá un pago rechazado.** Cambiá el número de tarjeta por `4000 0000 0000 0002`: el pago falla y la reserva de las butacas se conserva.
-3. **Pasá al panel.** Volvé a la portada y entrá como administrador: métricas, gestión de la cartelera y validación de entradas.
+3. **Pasá al panel.** Volvé a la portada y entrá como administrador: métricas, gestión de la cartelera y validación de entradas. Desde ahí, **Acciones rápidas**, en la franja de arriba, permite cambiar a una cuenta de cliente.
 
 | Elección de butacas | Entradas con QR | Panel de administración |
 |---|---|---|
