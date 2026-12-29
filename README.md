@@ -46,10 +46,12 @@ Un recorrido de tres minutos:
 
 Trabajo grupal de:
 
-- Roman: [@Roman-lc](https://github.com/Roman-lc)
+- Roman: [@Roman-lc](https://github.com/Roman-lc). Primera versión del front en HTML y JavaScript: cartelera con filtros por cine y fecha, y mejoras al flujo de compra. Migración inicial a React. Backend, en conjunto con el equipo.
 - Gianluca: [@malfattigianluca](https://github.com/malfattigianluca)
 - Lucas: [@LucasGagliani](https://github.com/LucasGagliani)
 - Rodrigo: [@RodriNaco](https://github.com/RodriNaco)
+
+El backend lo hicimos entre los cuatro desde una misma computadora. Por eso el autor que figura en sus commits no refleja quién participó.
 
 ## Contenido del repositorio
 
