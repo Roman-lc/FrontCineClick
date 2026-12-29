@@ -42,8 +42,8 @@ const SECCIONES = [
             email, el motivo, el mensaje y la compra si la indicás.
           </li>
           <li>
-            <strong>En tu navegador:</strong> en el almacenamiento local (localStorage) guardamos tu sesión (nombre, apellido, email y
-            rol) hasta que cerrás sesión; en el almacenamiento de la pestaña (sessionStorage), la compra en curso y el código
+            <strong>En tu navegador:</strong> en el almacenamiento local (localStorage) guardamos tu sesión (nombre, apellido, email,
+            rol y un código que la identifica) hasta que cerrás sesión, y preferencias como haber cerrado el aviso de cookies; en el almacenamiento de la pestaña (sessionStorage), la compra en curso y el código
             promocional que elegiste, que se borran al cerrar la pestaña.
           </li>
         </ul>
@@ -108,7 +108,7 @@ const SECCIONES = [
         un hash con BCrypt (no se puede volver a leer, solo comprobar al iniciar sesión), no guardamos los datos completos de la
         tarjeta, el panel de administración está restringido al personal autorizado y solo se accede a tus datos cuando hace falta
         para atenderte. Al ser un proyecto académico, estas medidas son de ejemplo y no equivalen a las de un servicio en producción:
-        por ejemplo, la sesión no usa tokens.
+        por ejemplo, la sesión se guarda en el navegador y no en una cookie protegida.
       </p>
     ),
   },

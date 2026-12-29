@@ -1,0 +1,89 @@
+.panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2.5rem;
+    margin-bottom: 1.5rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.panel p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.texto {
+    flex: 1 1 280px;
+}
+
+.titulo {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.panel .enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    margin-top: 0.5rem;
+}
+
+.enlaces a {
+    color: var(--text);
+    text-underline-offset: 3px;
+}
+
+.accesos {
+    display: flex;
+    flex: 2 1 440px;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.accesos li {
+    flex: 1;
+    max-width: 340px;
+}
+
+.accesos :global(.btn) {
+    width: 100%;
+    min-height: 44px;
+    margin-bottom: 0.4rem;
+}
+
+@media (max-width: 560px) {
+    .accesos {
+        flex-basis: 100%;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .accesos li {
+        max-width: none;
+    }
+
+    .accesos p {
+        display: none;
+    }
+
+    .panel .enlaces {
+        gap: 0 1rem;
+        margin-top: 0;
+    }
+
+    .enlaces a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
