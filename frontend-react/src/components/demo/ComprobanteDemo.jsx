@@ -4,7 +4,7 @@ import { pedirComprobante } from '../../services/demo';
 import { useMailsDemo } from './useMailsDemo';
 import styles from './ComprobanteDemo.module.css';
 
-/** Manda el comprobante a la dirección que escriba el visitante. En blanco y negro, como BotonDatosPrueba. */
+/** Manda las entradas y el comprobante en PDF a la dirección que escriba el visitante. En blanco y negro, como BotonDatosPrueba. */
 export default function ComprobanteDemo({ compraId }) {
   const mailsActivos = useMailsDemo();
   const [email, setEmail] = useState('');
@@ -27,7 +27,7 @@ export default function ComprobanteDemo({ compraId }) {
       setEnviadoA(destino);
       setEmail('');
     } catch (err) {
-      setError(err.message || 'No se pudo mandar el comprobante. Intentá de nuevo.');
+      setError(err.message || 'No se pudieron mandar las entradas. Intentá de nuevo.');
     } finally {
       setEnviando(false);
     }
@@ -36,10 +36,10 @@ export default function ComprobanteDemo({ compraId }) {
   return (
     <section className={styles.recuadro} aria-labelledby="titulo-comprobante-demo">
       <h2 id="titulo-comprobante-demo" className={styles.titulo}>
-        Recibí el comprobante en tu mail
+        Recibí las entradas en tu mail
       </h2>
       <p id="comprobante-demo-aviso">
-        Solo en la demo: las cuentas de prueba no reciben mails, así que podés poner el tuyo para ver cómo llega. Lo usamos
+        Solo en la demo: las cuentas de prueba no reciben mails, así que podés poner el tuyo para ver cómo llegan, en un PDF con su QR y el comprobante. Lo usamos
         únicamente para este envío y no lo guardamos en CineClick.
       </p>
       <form onSubmit={enviar} noValidate>
@@ -61,7 +61,7 @@ export default function ComprobanteDemo({ compraId }) {
             aria-describedby={error ? 'comprobante-demo-error' : 'comprobante-demo-aviso'}
           />
           <button type="submit" disabled={enviando}>
-            {enviando ? 'Enviando…' : 'Enviar comprobante'}
+            {enviando ? 'Enviando…' : 'Enviar entradas'}
           </button>
         </div>
         {error && (
@@ -70,7 +70,7 @@ export default function ComprobanteDemo({ compraId }) {
           </p>
         )}
         <p className={styles.mensaje} role="status">
-          {enviadoA && `Listo, lo mandamos a ${enviadoA}. Puede tardar unos minutos: si no lo ves, revisá el correo no deseado.`}
+          {enviadoA && `Listo, las mandamos a ${enviadoA}. Pueden tardar unos minutos: si no las ves, revisá el correo no deseado.`}
         </p>
       </form>
     </section>

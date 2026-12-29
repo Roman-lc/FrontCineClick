@@ -33,7 +33,7 @@ Se leen de `.env` (copia de `.env.example`, que tiene los valores para desarroll
 | Variable | Valor por defecto | Qué hace |
 |---|---|---|
 | `VITE_API_URL` | `http://localhost:8080` | URL del backend. **Obligatoria**: si falta, la app escribe un error claro en la consola al iniciar y las pantallas muestran el estado de error (no hay datos de respaldo). Con `/` usa rutas relativas que el proxy de Vite manda a `localhost:8080` (sirve para abrir el sitio desde otro dispositivo, ver abajo). |
-| `VITE_DEMO_MODE` | `true` | Muestra la franja "Página demo" (con cerrar sesión y, como administrador, acciones rápidas), los accesos rápidos de la portada, el botón que completa el pago con datos de prueba, el recuadro para recibir el comprobante en el mail propio (si el backend tiene los mails configurados) y el aviso de que no se usan cookies. Muestra el listado "Cuentas de prueba" debajo del formulario de login y la pantalla "Cargando datos de ejemplo" mientras el backend arranca. Con `false` no aparecen. |
+| `VITE_DEMO_MODE` | `true` | Muestra la franja "Página demo" (con cerrar sesión y, como administrador, acciones rápidas), los accesos rápidos de la portada, el botón que completa el pago con datos de prueba, el recuadro para recibir las entradas en el mail propio (si el backend tiene los mails configurados) y el aviso de que no se usan cookies. Muestra el listado "Cuentas de prueba" debajo del formulario de login y la pantalla "Cargando datos de ejemplo" mientras el backend arranca. Con `false` no aparecen. |
 
 ### Pantalla de carga de la demo
 

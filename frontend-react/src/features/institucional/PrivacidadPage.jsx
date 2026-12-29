@@ -42,7 +42,7 @@ const SECCIONES = [
             email, el motivo, el mensaje y la compra si la indicás.
           </li>
           <li>
-            <strong>El email para recibir un comprobante de prueba:</strong> si lo escribís al terminar una compra de la demo, lo usamos
+            <strong>El email para recibir las entradas de prueba:</strong> si lo escribís al terminar una compra de la demo, lo usamos
             solo para ese envío y no lo guardamos en CineClick. El servicio que envía los mails conserva su propio registro de envíos.
           </li>
           <li>
@@ -66,7 +66,7 @@ const SECCIONES = [
       <ul>
         <li>Gestionar tu cuenta y tus compras, y mostrarte tus entradas.</li>
         <li>
-          Enviarte por mail el comprobante de tus compras y los enlaces para recuperar la contraseña o confirmar un cambio de email.
+          Enviarte por mail las entradas y el comprobante de tus compras y los enlaces para recuperar la contraseña o confirmar un cambio de email.
         </li>
         <li>Validar tus entradas en el ingreso a la sala.</li>
         <li>Atender tus solicitudes de arrepentimiento y tus consultas.</li>
