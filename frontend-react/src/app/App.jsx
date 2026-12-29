@@ -40,18 +40,22 @@ const ValidarEntradasPage = lazy(() => import('../features/admin/validar/Validar
 const AdminArrepentimientosPage = lazy(() => import('../features/admin/arrepentimientos/AdminArrepentimientosPage'));
 const AdminSoportePage = lazy(() => import('../features/admin/soporte/AdminSoportePage'));
 
+// Controla lo que muestra la interfaz; los datos del panel los protege el backend con el token de la sesion.
 function RequireAdmin({ children }) {
-  const { isAdmin } = useAuth();
+  const { user, isAdmin } = useAuth();
+  const destino = useDestinoSinSesion(user);
+  if (!user) return <Navigate to={destino} replace />;
   if (!isAdmin) return <Navigate to="/" replace />;
   return children;
 }
 
-// Quien llega sin sesion va al login y despues vuelve a esta pantalla. Quien cierra sesion (o elimina la cuenta)
-// estando en ella va al inicio: no tiene sentido pedirle que ingrese de nuevo.
+// Quien llega sin sesion, o se le vence estando adentro, va al login y despues vuelve a esta pantalla. Quien cierra
+// sesion (o elimina la cuenta) estando en ella va al inicio: no tiene sentido pedirle que ingrese de nuevo.
 function useDestinoSinSesion(user) {
   const { pathname, search, hash } = useLocation();
+  const { sesionVencida } = useAuth();
   const [entroConSesion] = useState(Boolean(user));
-  return entroConSesion ? '/' : rutaLogin(pathname + search + hash);
+  return entroConSesion && !sesionVencida ? '/' : rutaLogin(pathname + search + hash);
 }
 
 function RequireCliente({ children }) {
