@@ -116,7 +116,10 @@
 }
 
 .contenido {
+    position: relative;
     min-width: 0;
+    /* Las tablas ocultas para lectores de pantalla ensanchaban la pagina en el celular */
+    overflow-x: clip;
     padding: 2rem;
 }
 

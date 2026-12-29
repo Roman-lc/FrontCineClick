@@ -1,8 +1,69 @@
 .barra {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 1rem;
     padding: 0.45rem 16px;
     background: var(--tag-bg);
     color: var(--tag-text);
     font-size: 0.85rem;
     line-height: 1.4;
+}
+
+/* Las acciones se despliegan por encima de la cabecera y la barra de administrador, que quedan fijas */
+.barra:has([aria-expanded='true']) {
+    z-index: 160;
+}
+
+/* El menu del celular ocupa la pantalla desde arriba */
+:global(body):has(:global(#menu-movil)) .barra {
+    display: none;
+}
+
+.texto {
+    margin: 0;
     text-align: center;
+}
+
+.botones {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+/* Blanco y negro fijo, como BotonDatosPrueba: son herramientas de la demo, fuera de la paleta del sitio */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 30px;
+    padding: 0 0.75rem;
+    border: 1px solid #000;
+    border-radius: 999px;
+    background: #fff;
+    color: #000;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boton:hover,
+.boton[aria-expanded='true'] {
+    border-color: #fff;
+    background: #000;
+    color: #fff;
+}
+
+.boton:focus-visible {
+    outline: 2px solid var(--tag-text);
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .boton {
+        min-height: 40px;
+    }
 }
