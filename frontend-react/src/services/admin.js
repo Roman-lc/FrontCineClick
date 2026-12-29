@@ -1,7 +1,7 @@
 import { api } from './http';
 
-// Endpoints del panel. Solo responden a un administrador: http.js manda el id del usuario en X-Usuario-Id
-// (la API no tiene tokens; es un control basico, no una autenticacion real). Los listados piden tambien lo inactivo.
+// Endpoints del panel. Solo responden al token de un administrador, que agrega http.js. Los listados piden tambien
+// lo inactivo.
 
 export const adminCines = {
   listar: () => api.get('/api/cines?incluirInactivos=true'),

@@ -16,7 +16,7 @@ const DIAS_PARA_AVISAR = 3;
 
 export default function PromocionesPage() {
   const { user } = useAuth();
-  // Con sesion de cliente, el backend dice si cada promocion la puede usar y, si no, por que (X-Usuario-Id lo
+  // Con sesion de cliente, el backend dice si cada promocion la puede usar y, si no, por que (el token lo
   // agrega http.js). Se vuelve a pedir cuando cambia la sesion.
   const usuarioId = user?.clienteId ? user.usuarioId : undefined;
   const [intento, setIntento] = useState(0);

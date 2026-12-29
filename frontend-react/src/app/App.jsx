@@ -39,9 +39,12 @@ const ValidarEntradasPage = lazy(() => import('../features/admin/validar/Validar
 const AdminArrepentimientosPage = lazy(() => import('../features/admin/arrepentimientos/AdminArrepentimientosPage'));
 const AdminSoportePage = lazy(() => import('../features/admin/soporte/AdminSoportePage'));
 
-// Solo controla lo que muestra la interfaz: la API no tiene autenticacion (limitacion conocida).
+// Controla lo que muestra la interfaz; los datos del panel los protege el backend con el token de la sesion.
+// Sin sesion se va al login, que despues vuelve a esta misma pantalla.
 function RequireAdmin({ children }) {
-  const { isAdmin } = useAuth();
+  const { user, isAdmin } = useAuth();
+  const location = useLocation();
+  if (!user) return <Navigate to={rutaLogin(location.pathname)} replace />;
   if (!isAdmin) return <Navigate to="/" replace />;
   return children;
 }

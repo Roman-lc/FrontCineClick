@@ -59,7 +59,7 @@ export default function ConfirmacionPage() {
   }
 
   const { compra } = estado;
-  // La API no controla de quien es cada compra (limitacion conocida); al menos la interfaz no muestra las ajenas
+  // La API responde 404 a las compras ajenas, salvo a un administrador
   const ajena = compra && compra.clienteId !== user.clienteId;
   const situacion = compra && estadoDeCompra(compra);
   if (estado.error?.status === 404 || ajena || (compra && !situacion)) {
