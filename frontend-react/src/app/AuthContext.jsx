@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useToast } from '../components/ui/useToast';
 import { borrarCompra } from '../features/compra/estadoCompra';
 import { escucharSesionVencida, guardarSesion, leerSesion } from '../lib/sesion';
@@ -20,11 +20,13 @@ const usuarioDesde = (data, token) => ({
 // Lo que hay en el navegador es solo para la interfaz: los permisos los decide el backend a partir del token.
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(leerSesion);
+  const [sesionVencida, setSesionVencida] = useState(false);
   const { mostrarAviso } = useToast();
 
   const login = (data) => {
     const usuario = usuarioDesde(data, data.token);
     guardarSesion(usuario);
+    setSesionVencida(false);
     setUser(usuario);
   };
 
@@ -34,11 +36,12 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
-  // Las rutas que piden sesion (App.jsx) llevan solas al login cuando user queda en null
+  // Las rutas que piden sesion (App.jsx) llevan solas al login
   useEffect(() =>
     escucharSesionVencida(() => {
       guardarSesion(null);
       borrarCompra();
+      setSesionVencida(true);
       setUser(null);
       mostrarAviso('Tu sesión venció. Volvé a ingresar.', 'info');
     }),
@@ -59,8 +62,27 @@ export function AuthProvider({ children }) {
       .catch(() => {});
   }, []);
 
+  const actualizarSesion = useCallback((cuenta) => {
+    setUser((actual) => {
+      if (!actual) return actual;
+      const usuario = { ...actual, nombre: cuenta.nombre, apellido: cuenta.apellido, email: cuenta.email };
+      guardarSesion(usuario);
+      return usuario;
+    });
+  }, []);
+
   return (
-    <AuthContext.Provider value={{ user, login, logout, isAdmin: user?.rol === 'ADMIN', isLoggedIn: !!user }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        sesionVencida,
+        login,
+        logout,
+        actualizarSesion,
+        isAdmin: user?.rol === 'ADMIN',
+        isLoggedIn: !!user,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

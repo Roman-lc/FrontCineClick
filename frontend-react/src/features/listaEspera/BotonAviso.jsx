@@ -7,8 +7,6 @@ import { rutaPelicula } from '../../lib/slug';
 import { rutaLogin } from '../../lib/volver';
 import styles from './BotonAviso.module.css';
 
-// "Avisarme" para un proximo estreno sin entradas a la venta. Sin sesion lleva al login y vuelve al
-// detalle de la pelicula. Las cuentas de administrador no lo ven.
 export default function BotonAviso({ pelicula, anotada, onCambio, className = '' }) {
   const { user, isAdmin } = useAuth();
   const { mostrarAviso } = useToast();

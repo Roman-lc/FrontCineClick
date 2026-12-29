@@ -16,9 +16,7 @@ export function guardarSesion(usuario) {
   try {
     if (usuario) localStorage.setItem(CLAVE, JSON.stringify(usuario));
     else localStorage.removeItem(CLAVE);
-  } catch {
-    // Sin acceso al storage la sesion dura hasta recargar
-  }
+  } catch {}
 }
 
 // http.js avisa por aca cuando el backend ya no reconoce el token (vencio o la base se creo de nuevo).
