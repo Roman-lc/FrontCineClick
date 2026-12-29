@@ -154,7 +154,7 @@ export default function RegistroForm({ onRegistrar, onIrALogin }) {
         {(a11y) => <input {...a11y} {...props('apellido')} type="text" autoComplete="family-name" maxLength={50} />}
       </Campo>
 
-      <Campo id="reg-email" etiqueta="Correo electrónico" error={errorVisible('email')} ayuda={mailsActivos ? 'Si usás tu correo real, te mandamos el comprobante en PDF de cada compra.' : undefined}>
+      <Campo id="reg-email" etiqueta="Correo electrónico" error={errorVisible('email')} ayuda={mailsActivos ? 'Si usás tu correo real, te mandamos las entradas de cada compra en PDF.' : undefined}>
         {(a11y) => <input {...a11y} {...props('email')} type="email" autoComplete="email" inputMode="email" maxLength={100} placeholder="nombre@ejemplo.com" />}
       </Campo>
 
