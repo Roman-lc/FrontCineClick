@@ -5,3 +5,12 @@ import { api } from './http';
 export async function getEstadoDemo(milisegundos) {
   return api.get('/api/demo/estado', { signal: AbortSignal.timeout(milisegundos) });
 }
+
+export async function getMailsActivos() {
+  const { activos } = await api.get('/api/demo/mails');
+  return activos === true;
+}
+
+export async function pedirComprobante(compraId, email) {
+  return api.post(`/api/demo/compras/${compraId}/comprobante`, { email });
+}

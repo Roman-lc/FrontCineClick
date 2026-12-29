@@ -7,6 +7,8 @@ import EstadoError from '../../components/ui/EstadoError';
 import EstadoVacio from '../../components/ui/EstadoVacio';
 import { EsqueletoFilas } from '../../components/ui/Esqueletos';
 import Poster from '../../components/ui/Poster';
+import ComprobanteDemo from '../../components/demo/ComprobanteDemo';
+import { DEMO_ACTIVA } from '../../lib/cuentasDemo';
 import { getCompra } from '../../services/compras';
 import { getFuncion } from '../../services/funciones';
 import { fechaFuncionLarga, fechaHoraCorta } from '../../lib/fechas';
@@ -145,6 +147,8 @@ export default function ConfirmacionPage() {
           )}
         </div>
       </div>
+
+      {DEMO_ACTIVA && desdePago && <ComprobanteDemo compraId={compra.id} />}
 
       <section className={styles.entradasBloque} aria-labelledby="titulo-entradas">
         <h2 id="titulo-entradas" className={styles.subtitulo}>
