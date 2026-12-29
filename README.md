@@ -23,8 +23,8 @@ En la portada, **Entrar como cliente** y **Entrar como administrador** ingresan 
 
 Un recorrido de tres minutos:
 
-1. **Comprá una entrada.** Entrá como cliente, elegí un horario y dos butacas, y pagá con la tarjeta `4111 1111 1111 1111`, cualquier vencimiento futuro, cualquier código y cualquier DNI de 7 u 8 números. Al final están las entradas con su QR.
-2. **Probá un pago rechazado.** Con `4000 0000 0000 0002` el pago falla y la reserva de las butacas se conserva.
+1. **Comprá una entrada.** Entrá como cliente, elegí un horario y dos butacas, y en el pago tocá **Completar con datos de prueba**. Al final están las entradas con su QR.
+2. **Probá un pago rechazado.** Cambiá el número de tarjeta por `4000 0000 0000 0002`: el pago falla y la reserva de las butacas se conserva.
 3. **Pasá al panel.** Volvé a la portada y entrá como administrador: métricas, gestión de la cartelera y validación de entradas.
 
 | Elección de butacas | Entradas con QR | Panel de administración |

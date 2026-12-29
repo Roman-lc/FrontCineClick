@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../app/useAuth';
+import BotonDatosPrueba from '../../components/demo/BotonDatosPrueba';
 import Modal from '../../components/ui/Modal';
 import { aplicarPromocion, getCompra, pagarCompra } from '../../services/compras';
+import { DEMO_ACTIVA } from '../../lib/cuentasDemo';
 import { formatearPrecio } from '../../lib/formato';
 import { borrarPromoGuardada, leerPromoGuardada } from '../../lib/promoGuardada';
 import {
@@ -103,6 +105,11 @@ function FormularioPago() {
       return nuevo;
     });
   };
+  const completar = (datos) => {
+    setValores((v) => ({ ...v, ...datos }));
+    setVisibles(new Set());
+    setErrorPago('');
+  };
   const salir = (campo) => setVisibles((v) => new Set(v).add(campo));
 
   const vencida = reservaPerdida || (segundosRestantes === 0 && !procesando);
@@ -196,6 +203,8 @@ function FormularioPago() {
               </p>
             </section>
           )}
+
+          {DEMO_ACTIVA && !sinCargo && <BotonDatosPrueba onCompletar={completar} deshabilitado={procesando} />}
 
           {!sinCargo && (
             <fieldset className={styles.bloque}>
