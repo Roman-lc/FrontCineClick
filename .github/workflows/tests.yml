@@ -1,0 +1,82 @@
+name: Tests
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: Compra de punta a punta
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Descargar el frontend
+        uses: actions/checkout@v7
+        with:
+          path: front
+          persist-credentials: false
+
+      - name: Descargar el backend
+        uses: actions/checkout@v7
+        with:
+          repository: Roman-lc/BackCineClick
+          path: back
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+          cache-dependency-path: back/pom.xml
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: front/frontend-react/package-lock.json
+
+      - name: Compilar el backend
+        working-directory: back
+        run: mvn -q -B package -DskipTests
+
+      - name: Levantar el backend con una base en memoria
+        working-directory: back
+        env:
+          SPRING_DATASOURCE_URL: jdbc:h2:mem:cineclick;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+        run: java -jar target/*.jar > ../backend.log 2>&1 &
+
+      - name: Instalar el frontend
+        working-directory: front/frontend-react
+        run: npm ci
+
+      - name: Revisar el código
+        working-directory: front/frontend-react
+        run: npm run lint
+
+      - name: Instalar el navegador
+        working-directory: front/frontend-react
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Correr los tests
+        working-directory: front/frontend-react
+        run: npm run test:e2e
+
+      - name: Guardar el informe si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: informe-de-tests
+          path: |
+            front/frontend-react/playwright-report/
+            front/frontend-react/test-results/
+            backend.log
+          retention-days: 7

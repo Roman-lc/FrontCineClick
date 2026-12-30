@@ -9,6 +9,8 @@
 
 Sitio de venta de entradas de cine: cartelera, elección de butacas, pago simulado, entradas con QR y un panel de administración. Es el trabajo práctico grupal (TPO) de la materia Aplicaciones Interactivas, adaptado como demo pública.
 
+[![Tests](https://github.com/Roman-lc/FrontCineClick/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Roman-lc/FrontCineClick/actions/workflows/tests.yml)
+
 ### [Abrir la demo](https://cineclick.rlc.com.ar)
 
 Si el servidor está apagado, tarda unos segundos en arrancar y aparece una pantalla de carga.
@@ -40,6 +42,7 @@ Un recorrido de tres minutos:
 | Lectura de QR con la cámara para validar entradas | [`features/admin/validar/`](frontend-react/src/features/admin/validar) |
 | Dos personas no pueden comprar la misma butaca: lo impide una restricción en la base | [Reglas de negocio del back](https://github.com/Roman-lc/BackCineClick#reglas-de-negocio-principales) |
 | Sesiones con token, contraseñas con BCrypt y límite de intentos | [Control de acceso del back](https://github.com/Roman-lc/BackCineClick#control-de-acceso-y-contraseñas) |
+| Tests de punta a punta con Playwright, incluida la doble reserva de una butaca | [`e2e/`](frontend-react/e2e) |
 | Tests de integración de la API | [Tests del back](https://github.com/Roman-lc/BackCineClick#tests) |
 
 ## Equipo
