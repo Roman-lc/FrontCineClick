@@ -10,6 +10,10 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+
+# Resultados de los tests de Playwright
+test-results/
+playwright-report/
 *.local
 
 # Variables de entorno reales y certificados locales (solo se versiona .env.example)

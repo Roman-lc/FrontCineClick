@@ -169,7 +169,30 @@ npm run dev       # servidor de desarrollo
 npm run build     # build de producción en dist/
 npm run lint      # oxlint
 npm run format    # prettier
+npm run test:e2e  # tests de punta a punta (ver abajo)
 ```
+
+## Tests de punta a punta
+
+Están en [`e2e/`](e2e), hechos con Playwright y TypeScript. Abren el sitio en un navegador y usan el backend de verdad, sin respuestas simuladas.
+
+| Test | Qué comprueba |
+|---|---|
+| Compra completa | Elegir cine, día y horario, ingresar, reservar dos butacas, pagar y recibir un QR por butaca, con el total correcto |
+| Pago rechazado | La tarjeta terminada en `0002` se rechaza, la butaca sigue reservada y con otra tarjeta se termina la compra |
+| Misma butaca | Dos personas reservan la misma butaca a la vez: una la consigue (`201`) y la otra recibe el aviso (`409`) |
+
+Para correrlos, con el backend levantado en `http://localhost:8080`:
+
+```bash
+npx playwright install chromium   # solo la primera vez
+npm run test:e2e
+npm run test:e2e -- --ui          # para verlos paso a paso
+```
+
+Usan su propio servidor en el puerto 5174 y nunca apuntan a la demo pública. Las compras que hacen quedan en la base local.
+
+En GitHub corren con cada push (ver [`tests.yml`](../.github/workflows/tests.yml)), contra la rama `lgagliani` del backend y una base en memoria. Si algo falla, el informe queda adjunto a la corrida.
 
 ## Limitaciones conocidas
 
