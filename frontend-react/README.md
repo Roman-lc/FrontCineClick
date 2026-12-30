@@ -192,7 +192,7 @@ npm run test:e2e -- --ui          # para verlos paso a paso
 
 Usan su propio servidor en el puerto 5174 y nunca apuntan a la demo pública. Las compras que hacen quedan en la base local.
 
-En GitHub corren con cada push (ver [`tests.yml`](../.github/workflows/tests.yml)), contra la rama `lgagliani` del backend y una base en memoria. Si algo falla, el informe queda adjunto a la corrida.
+En GitHub corren con cada push (ver [`tests.yml`](../.github/workflows/tests.yml)), contra la rama principal del backend y una base en memoria. Si algo falla, el informe queda adjunto a la corrida.
 
 ## Limitaciones conocidas
 

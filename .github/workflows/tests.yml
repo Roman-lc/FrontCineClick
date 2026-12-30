@@ -28,7 +28,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: Roman-lc/BackCineClick
-          ref: lgagliani
           path: back
           persist-credentials: false
 
