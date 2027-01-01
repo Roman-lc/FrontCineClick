@@ -11,7 +11,7 @@ const leerCerrado = () => {
   }
 };
 
-/** Un "antiaviso": el sitio no usa cookies, asi que no hay nada que aceptar. El texto tiene que coincidir con PrivacidadPage. */
+/** Un "antiaviso": el sitio no usa cookies propias, asi que no hay nada que aceptar. El texto tiene que coincidir con PrivacidadPage. */
 export default function AvisoCookies() {
   const [cerrado, setCerrado] = useState(leerCerrado);
   const { pathname } = useLocation();
@@ -27,17 +27,18 @@ export default function AvisoCookies() {
   return (
     <section className={styles.aviso} aria-labelledby="aviso-cookies">
       <h2 id="aviso-cookies" className={styles.titulo}>
-        Este no es un aviso de cookies
+        Un aviso de cookies, pero sin cookies propias
       </h2>
       <p>
-        CineClick no usa cookies propias, ni para seguirte ni para mostrarte publicidad. Solo guarda en tu navegador lo necesario para
-        que funcione, como tu sesión. El mapa de cada cine es de Google y puede usar las suyas.
+        CineClick no usa cookies propias ni te sigue, así que no hay nada que aceptar. Solo guarda en tu navegador tu sesión, la
+        compra en curso y algunas preferencias. Las tipografías y el mapa de cada cine son de Google, que recibe tu dirección IP,
+        y el mapa puede usar cookies de Google.
       </p>
       <div className={styles.acciones}>
         <button type="button" className="btn btn-primary" onClick={cerrar}>
-          Aceptar las 0 cookies
+          Entendido
         </button>
-        <Link to="/privacidad#datos" className="btn" onClick={cerrar}>
+        <Link to="/privacidad#cookies" className="btn" onClick={cerrar}>
           Ver el detalle
         </Link>
       </div>
