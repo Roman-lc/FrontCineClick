@@ -45,23 +45,49 @@ const SECCIONES = [
             <strong>El email para recibir las entradas de prueba:</strong> si lo escribís al terminar una compra de la demo, lo usamos
             solo para ese envío y no lo guardamos en CineClick. El servicio que envía los mails conserva su propio registro de envíos.
           </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 'cookies',
+    titulo: '3. Cookies y datos en tu navegador',
+    contenido: (
+      <>
+        <p>
+          CineClick no usa cookies propias ni herramientas de seguimiento, estadísticas o publicidad. Sí guarda estos datos en tu
+          navegador:
+        </p>
+        <ul>
           <li>
-            <strong>En tu navegador:</strong> en el almacenamiento local (localStorage) guardamos tu sesión (nombre, apellido, email,
-            rol y un código que la identifica) hasta que cerrás sesión, y preferencias como haber cerrado el aviso de cookies; en el almacenamiento de la pestaña (sessionStorage), la compra en curso y el código
-            promocional que elegiste, que se borran al cerrar la pestaña.
+            <strong>Tu sesión:</strong> nombre, apellido, email, rol y un código que la identifica. Se borra cuando cerrás sesión.
+            Si no la cerrás, vence a los 7 días y se borra la próxima vez que el sitio intenta usarla.
+          </li>
+          <li>
+            <strong>Tu compra en curso y el código promocional que elegiste:</strong> se borran al cerrar la pestaña.
+          </li>
+          <li>
+            <strong>Preferencias y datos de la demo:</strong> si cerraste el aviso de cookies, si plegaste la lista de cuentas de
+            prueba, qué tanda de datos de ejemplo usaste y, en el panel de administración, el cine elegido para validar entradas.
+            Quedan guardados hasta que borrás los datos del sitio en tu navegador.
           </li>
         </ul>
         <p>
-          <strong>Cookies y servicios de terceros:</strong> el sitio no usa cookies propias. Sí carga contenido de terceros que puede
-          registrar tu dirección IP o usar sus propias cookies: el mapa de Google Maps en la página de cada cine, las tipografías de
-          Google Fonts y los pósters de las películas, que se sirven desde Wikimedia.
+          <strong>Contenido de Google:</strong> todas las páginas cargan las tipografías de Google Fonts, y la página de cada cine
+          carga un mapa de Google Maps. Al cargarlos, Google recibe tu dirección IP, y el mapa puede usar cookies de Google. Si no
+          querés esas cookies, podés bloquear las de terceros en tu navegador: el resto del sitio funciona igual. Más información
+          en la{' '}
+          <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">
+            política de privacidad de Google<span className="visually-hidden"> (se abre en una pestaña nueva)</span>
+          </a>
+          .
         </p>
       </>
     ),
   },
   {
     id: 'uso',
-    titulo: '3. Para qué los usamos',
+    titulo: '4. Para qué los usamos',
     contenido: (
       <ul>
         <li>Gestionar tu cuenta y tus compras, y mostrarte tus entradas.</li>
@@ -76,7 +102,7 @@ const SECCIONES = [
   },
   {
     id: 'consentimiento',
-    titulo: '4. Consentimiento',
+    titulo: '5. Consentimiento',
     contenido: (
       <p>
         Al crear tu cuenta y al comprar nos das tu consentimiento libre, expreso e informado para usar tus datos con los fines de la
@@ -87,7 +113,7 @@ const SECCIONES = [
   },
   {
     id: 'compartir',
-    titulo: '5. Con quién los compartimos',
+    titulo: '6. Con quién los compartimos',
     contenido: (
       <p>
         Solo con los proveedores que necesitamos para prestar el servicio (por ejemplo, el procesador de pagos o el servicio que envía los mails), y únicamente con los
@@ -97,7 +123,7 @@ const SECCIONES = [
   },
   {
     id: 'conservacion',
-    titulo: '6. Cuánto tiempo los guardamos',
+    titulo: '7. Cuánto tiempo los guardamos',
     contenido: (
       <ul>
         <li>Los datos de tu cuenta, mientras la cuenta esté activa.</li>
@@ -108,7 +134,7 @@ const SECCIONES = [
   },
   {
     id: 'seguridad',
-    titulo: '7. Seguridad',
+    titulo: '8. Seguridad',
     contenido: (
       <p>
         Tomamos medidas técnicas y organizativas para proteger tus datos: la contraseña no se guarda tal como la escribís sino como
@@ -121,7 +147,7 @@ const SECCIONES = [
   },
   {
     id: 'derechos',
-    titulo: '8. Tus derechos',
+    titulo: '9. Tus derechos',
     contenido: (
       <>
         <p>
@@ -157,7 +183,7 @@ const SECCIONES = [
   },
   {
     id: 'baja',
-    titulo: '9. Dejar de recibir novedades',
+    titulo: '10. Dejar de recibir novedades',
     contenido: (
       <p>
         Si te suscribiste a las novedades, podés darte de baja en cualquier momento desde el enlace que va al pie de cada email o
@@ -167,7 +193,7 @@ const SECCIONES = [
   },
   {
     id: 'cambios',
-    titulo: '10. Cambios en esta política',
+    titulo: '11. Cambios en esta política',
     contenido: (
       <p>
         Si cambiamos esta política, actualizamos la fecha de arriba. Si el cambio es importante, te lo avisamos antes de que se aplique.
@@ -181,7 +207,7 @@ export default function PrivacidadPage() {
     <PaginaLectura
       titulo="Política de privacidad"
       bajada="Qué datos guardamos, para qué los usamos y cómo podés ejercer tus derechos (Ley 25.326)."
-      actualizado="1 de noviembre de 2026"
+      actualizado="31 de diciembre de 2026"
       secciones={SECCIONES}
       notaFinal={NOTA_LEGAL}
     />
